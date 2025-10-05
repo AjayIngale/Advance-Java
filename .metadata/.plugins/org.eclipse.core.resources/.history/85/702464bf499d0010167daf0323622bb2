@@ -1,0 +1,34 @@
+package com.tw;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/setcookie")
+public class SetCookieServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        String username = request.getParameter("username");
+        if(username == null || username.trim().isEmpty()){
+            username = "Guest";
+        }
+
+        // Create cookie
+        Cookie userCookie = new Cookie("username", username);  
+        userCookie.setMaxAge(24 * 60 * 60);  // 1 day
+
+        // Add cookie to response
+        response.addCookie(userCookie);
+        
+        PrintWriter out = response.getWriter();
+        response.setContentType("text/html");
+        out.println("<h2>Cookie has been set with username = " + username + "</h2>");
+        out.println("<a href='index.html'>Back to Home</a>");
+    }
+}

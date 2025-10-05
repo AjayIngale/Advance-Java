@@ -1,0 +1,33 @@
+package com.tw;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/getcookie")
+public class GetCookieServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        PrintWriter out = response.getWriter();
+        out.println("<h2>Reading Cookies:</h2>");
+        
+        Cookie[] cookies = request.getCookies();
+        
+        if (cookies != null) {
+            for (Cookie c : cookies) {
+                out.println("Cookie Name: " + c.getName() + 
+                            ", Value: " + c.getValue() + "<br>");
+            }
+        } else {
+            out.println("No cookies found!");
+        }
+        
+        out.println("<br><a href='index.html'>Back to Home</a>");
+    }
+}
